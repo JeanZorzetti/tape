@@ -9,6 +9,9 @@ export const RAZAO_SOCIAL = "Tape Pro LTDA";
 // Conferido na Receita (BrasilAPI) em 27/10/2026: TAPE PRO LTDA, ativa desde 27/07/2026. O 44.724.076/0001-35 de antes era de outra empresa.
 export const CNPJ = "68.236.740/0001-65";
 
+// GA4 (ID público de medição). Vazio = nada carrega e o aviso de cookies não aparece.
+export const GA4_ID = "";
+
 export const WHATSAPP_NUMERO = "556294690540"; // wa.me (só dígitos, com DDI 55)
 export const WHATSAPP_DISPLAY = "(62) 9469-0540";
 

@@ -123,6 +123,8 @@ const reqMark = '<span class="text-orange-800" aria-hidden="true">*</span>';
         const res = await fetch("/api/lead/", { method: "POST", body: new FormData(form) });
         const json = await res.json();
         if (!json.ok) throw new Error(json.erro || "falha");
+        // GA4 (só depois do «Aceitar»): pedido de orçamento gravado = lead.
+        (window as unknown as { gtag?: (...x: unknown[]) => void }).gtag?.("event", "generate_lead", { lead_source: "orcamento", pagina: location.pathname });
         setStatus("Recebemos seu pedido de orçamento. Retornamos em breve.", "ok");
         form.reset();
       } catch {

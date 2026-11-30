@@ -1,0 +1,111 @@
+---
+import { GA4_ID } from "../lib/constants";
+---
+<div class="aviso-cookies" data-aviso-cookies data-ga={GA4_ID} hidden role="region" aria-label="Aviso de cookies">
+  <p>
+    Usamos cookies do Google Analytics para saber quais páginas trazem pedidos de orçamento. Nada é coletado sem o seu ok.
+    <a href="/politica-de-privacidade/">Política de privacidade</a>
+  </p>
+  <div class="aviso-cookies__botoes">
+    <button type="button" data-escolha="aceito">Aceitar</button>
+    <button type="button" data-escolha="recusado">Recusar</button>
+  </div>
+</div>
+
+<script>
+  import { deveCarregarGa, deveMostrarAviso, type Escolha } from "../lib/consentimento";
+
+  const CHAVE = "tp-consentimento";
+  const aviso = document.querySelector<HTMLElement>("[data-aviso-cookies]");
+  const id = aviso?.dataset.ga ?? "";
+  const ler = (): Escolha => {
+    try {
+      const v = localStorage.getItem(CHAVE);
+      return v === "aceito" || v === "recusado" ? v : null;
+    } catch {
+      return null;
+    }
+  };
+  const gravar = (v: Escolha) => {
+    try {
+      if (v) localStorage.setItem(CHAVE, v);
+    } catch {
+      /* aba anônima: a escolha vale só para esta página */
+    }
+  };
+  const apagarCookiesGa = () => {
+    for (const nome of document.cookie.split(";").map((c) => c.trim().split("=")[0])) {
+      if (nome.startsWith("_ga")) {
+        document.cookie = `${nome}=; Max-Age=0; path=/`;
+        document.cookie = `${nome}=; Max-Age=0; path=/; domain=.tapeprofitas.com.br`;
+      }
+    }
+  };
+
+  type Gtag = (...args: unknown[]) => void;
+  function carregarGa() {
+    const w = window as unknown as { dataLayer: unknown[]; gtag?: Gtag };
+    if (w.gtag) return;
+    w.dataLayer = w.dataLayer || [];
+    // o gtag.js espera o próprio objeto `arguments`, não um array
+    w.gtag = function () {
+      // eslint-disable-next-line prefer-rest-params
+      w.dataLayer.push(arguments);
+    } as Gtag;
+    w.gtag("js", new Date());
+    w.gtag("config", id);
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    document.head.append(s);
+  }
+
+  function aplicar() {
+    const escolha = ler();
+    if (aviso) aviso.hidden = !deveMostrarAviso(id, location.hostname, escolha);
+    if (escolha === "recusado") apagarCookiesGa();
+    if (deveCarregarGa(id, location.hostname, escolha)) carregarGa();
+  }
+  for (const botao of document.querySelectorAll<HTMLButtonElement>("[data-escolha]")) {
+    botao.addEventListener("click", () => {
+      gravar(botao.dataset.escolha as Escolha);
+      aplicar();
+    });
+  }
+  aplicar();
+</script>
+
+<style>
+  .aviso-cookies {
+    position: fixed;
+    inset: auto 1rem 1rem 1rem;
+    z-index: 60;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    max-width: 44rem;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    background: var(--color-navy-800);
+    color: #fff;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.25);
+  }
+  .aviso-cookies[hidden] { display: none; }
+  .aviso-cookies p { flex: 1 1 18rem; margin: 0; }
+  .aviso-cookies a { color: #fff; text-decoration: underline; }
+  .aviso-cookies__botoes { display: flex; gap: 0.5rem; }
+  .aviso-cookies button {
+    min-height: 44px;
+    padding: 0 1.1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #fff;
+    background: transparent;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .aviso-cookies button:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 2px; }
+</style>
