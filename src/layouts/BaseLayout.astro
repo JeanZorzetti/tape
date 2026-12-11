@@ -89,7 +89,7 @@ const organization = {
       }
       // GA4 (só depois do «Aceitar» do aviso de cookies): o clique no WhatsApp é a conversão principal do site.
       document.addEventListener("click", (e) => {
-        const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>(`a[href^="https://wa.me/${WHATSAPP_NUMERO}"]`);
+        const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>(`a[href^="https://wa.me/${WHATSAPP_NUMERO}"], a[data-wa]`);
         if (a) (window as unknown as { gtag?: (...x: unknown[]) => void }).gtag?.("event", "whatsapp_click", { pagina: location.pathname });
       });
       if (fonte) {
@@ -104,6 +104,40 @@ const organization = {
           true,
         );
       }
+    </script>
+    <script>
+      // Atribuição (11/12/2026): o clique no WhatsApp passa pelo app da ROI Labs (/w/), que grava de onde veio a visita
+      // e põe um código no fim da mensagem; a venda com o código volta ao canal certo. O texto segue igual. O link troca
+      // só no clique, depois da fonte e do GA4 acima: sem JavaScript o wa.me direto continua funcionando. Nada pessoal:
+      // página, origem e dia, sem id de navegador.
+      import { comNovoToque, diaDeBrasilia, linkPeloApp, primeiroToque } from "../lib/atribuicao";
+      import { WHATSAPP_NUMERO } from "../lib/constants";
+      try {
+        if (!sessionStorage.getItem("rlss")) {
+          sessionStorage.setItem("rlss", "1");
+          localStorage.setItem("rltt", comNovoToque(localStorage.getItem("rltt") ?? "", location.search, document.referrer, location.host, diaDeBrasilia()));
+        }
+        if (!localStorage.getItem("rlft")) localStorage.setItem("rlft", primeiroToque(location.pathname, location.search, document.referrer, location.host));
+      } catch {
+        /* sem armazenamento: o clique vai só com a página */
+      }
+      const lerVisita = () => {
+        try {
+          return { pagina: location.pathname, primeiro: localStorage.getItem("rlft") ?? "", toques: localStorage.getItem("rltt") ?? "" };
+        } catch {
+          return { pagina: location.pathname, primeiro: "", toques: "" };
+        }
+      };
+      const peloApp = (e: Event) => {
+        const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>(`a[href^="https://wa.me/${WHATSAPP_NUMERO}"], a[data-wa]`);
+        if (!a) return;
+        // O wa.me (já com a fonte) fica guardado: o 2º clique remonta do original, com a página e os toques de agora.
+        if (!a.dataset.wa) a.dataset.wa = a.href;
+        a.href = linkPeloApp(a.dataset.wa, lerVisita());
+      };
+      document.addEventListener("click", peloApp);
+      document.addEventListener("auxclick", peloApp);
+      document.addEventListener("contextmenu", peloApp);
     </script>
   </body>
 </html>
