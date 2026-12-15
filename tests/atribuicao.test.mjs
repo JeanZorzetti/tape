@@ -53,7 +53,7 @@ test("link pelo app: mesmo texto no x, página, origem, toques e o número de re
   assert.equal(q.get("c"), "natal");
   assert.equal(q.get("fbclid"), "F1");
   assert.equal(q.get("tt"), "2026-12-05|meta|cpc");
-  assert.equal(q.get("r"), "556294690540");
+  assert.equal(q.get("r"), "556294773408");
   assert.equal(q.get("v"), null, "sem id de navegador");
 });
 

@@ -12,8 +12,8 @@ export const CNPJ = "68.236.740/0001-65";
 // GA4 (ID público de medição). Vazio = nada carrega e o aviso de cookies não aparece.
 export const GA4_ID = "G-BJFJ1XDFJS";
 
-export const WHATSAPP_NUMERO = "556294690540"; // wa.me (só dígitos, com DDI 55)
-export const WHATSAPP_DISPLAY = "(62) 9469-0540";
+export const WHATSAPP_NUMERO = "556294773408"; // wa.me (só dígitos, com DDI 55)
+export const WHATSAPP_DISPLAY = "(62) 9477-3408";
 
 export const PEDIDO_MINIMO_ROLOS = 20;
 // Fonte: registro de vendas interno da TapePro (confirmado pelo Jean em 17/10/2026).
