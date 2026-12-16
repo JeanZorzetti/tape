@@ -76,7 +76,7 @@ Este endereço não existe ou mudou de lugar no site da TapePro (${SITE_URL}), f
 - [Mapa do site](${SITE_URL}/sitemap-index.xml)
 - [As três fitas do catálogo](${SITE_URL}/produtos/)
 - [Perguntas frequentes](${SITE_URL}/perguntas-frequentes/)
-- [Contato](${SITE_URL}/contato/): WhatsApp (62) 9477-3408 e tapeprofitas@gmail.com.
+- [Contato](${SITE_URL}/contato/): WhatsApp (62) 9469-0540 e tapeprofitas@gmail.com.
 
 Toda página do site também responde em Markdown: peça a URL com \`Accept: text/markdown\`.
 `;
