@@ -22,7 +22,7 @@ test("utm_source ganha do referrer", () => {
 });
 
 test("domínio desconhecido vai como está, sem www", () => {
-  assert.equal(fonteDaVisita("https://www.roilabs.com.br/", "", HOST), "roilabs.com.br");
+  assert.equal(fonteDaVisita("https://www.exemplo.com.br/", "", HOST), "exemplo.com.br");
 });
 
 test("acesso direto e navegação interna não geram fonte", () => {

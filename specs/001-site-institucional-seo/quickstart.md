@@ -2,7 +2,7 @@
 
 Guia para rodar e **validar** a feature ponta a ponta.
 
-> **Status: implementado e no ar** em https://tapepro.roilabs.com.br — 22 páginas.
+> **Status: implementado e no ar** em https://tapeprofitas.com.br — 22 páginas.
 > O bloco de Setup era o scaffold inicial e não precisa mais ser executado; `npm install` basta.
 
 ## Pré-requisitos

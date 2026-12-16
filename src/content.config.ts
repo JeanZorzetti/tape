@@ -63,7 +63,7 @@ const blog = defineCollection({
 });
 
 /**
- * Guias de fita na raiz do site (`/fita-kraft/`), um por busca do plano de SEO (app.roilabs /admin/seo).
+ * Guias de fita na raiz do site (`/fita-kraft/`), um por busca do plano de SEO.
  * Só fita que está no catálogo: a página responde quem quer comprar aquela fita, então fita que a TapePro
  * não vende não ganha guia, mesmo com busca alta (decisão de 18/10/2026).
  */

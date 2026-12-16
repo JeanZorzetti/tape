@@ -1,6 +1,6 @@
 # Handoff — Phase 7: acabamento e deploy ✅ CONCLUÍDA
 
-> Status: **feita em 2026-07-21**. T044–T050 fechadas. Site no ar: **https://tapepro.roilabs.com.br**
+> Status: **feita em 2026-07-21**. T044–T050 fechadas. Site no ar: **https://tapeprofitas.com.br**
 > Este documento virou registro do que foi decidido. O estado atual do projeto está em [`handoff.md`](handoff.md).
 
 ## O que foi feito

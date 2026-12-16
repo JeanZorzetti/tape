@@ -75,7 +75,7 @@ Como foi feito (não está no repositório — é config do painel):
 
 > ⚠️ **Gotcha ao verificar:** `curl -I` faz **HEAD**, e o Traefik não comprime resposta sem corpo — dá falso negativo e parece que não funcionou. Meça com GET:
 > ```bash
-> curl -s -o /dev/null -D - -H "Accept-Encoding: gzip, br" https://tapepro.roilabs.com.br/
+> curl -s -o /dev/null -D - -H "Accept-Encoding: gzip, br" https://tapeprofitas.com.br/
 > ```
 > No PowerShell: `curl.exe` (com `.exe`, senão pega o apelido do `Invoke-WebRequest`), `-o NUL`, e `Select-String` no lugar do `grep`.
 >

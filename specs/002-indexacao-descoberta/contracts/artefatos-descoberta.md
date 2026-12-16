@@ -26,7 +26,7 @@ As interfaces externas desta feature são **arquivos servidos publicamente** e *
 | Item | Garantia |
 |------|----------|
 | Status | `200` |
-| `Sitemap:` | aponta para `https://tapepro.roilabs.com.br/sitemap-index.xml` |
+| `Sitemap:` | aponta para `https://tapeprofitas.com.br/sitemap-index.xml` |
 | Bloqueio | `Disallow: /admin/` e `Disallow: /api/` valem para todo agente |
 | Agentes de IA | bloco `Allow` explícito para os agentes listados em [research.md D9](../research.md) |
 | `llms.txt` | referenciado em comentário apontando a URL absoluta |
@@ -47,7 +47,7 @@ Formato llmstxt.org, gerado no build.
 > [uma linha: o que a empresa faz, para quem, condição de pedido]
 
 ## Produtos
-- [Nome do produto](https://tapepro.roilabs.com.br/produtos/slug): resumo em uma linha
+- [Nome do produto](https://tapeprofitas.com.br/produtos/slug): resumo em uma linha
 
 ## Segmentos
 - [Título do segmento](https://.../segmentos/slug): resumo
@@ -86,7 +86,7 @@ Formato llmstxt.org, gerado no build.
 **No HTML de toda página** (`BaseLayout`):
 
 ```html
-<link rel="alternate" type="application/rss+xml" title="Blog TapePro" href="https://tapepro.roilabs.com.br/rss.xml" />
+<link rel="alternate" type="application/rss+xml" title="Blog TapePro" href="https://tapeprofitas.com.br/rss.xml" />
 ```
 
 ✅ Verificado: presente em todo HTML gerado.
@@ -103,10 +103,10 @@ Host: api.indexnow.org
 Content-Type: application/json; charset=utf-8
 
 {
-  "host": "tapepro.roilabs.com.br",
+  "host": "tapeprofitas.com.br",
   "key": "<chave — nome do .txt em dist/client, sem extensão>",
-  "keyLocation": "https://tapepro.roilabs.com.br/<chave>.txt",
-  "urlList": ["https://tapepro.roilabs.com.br/", "..."]
+  "keyLocation": "https://tapeprofitas.com.br/<chave>.txt",
+  "urlList": ["https://tapeprofitas.com.br/", "..."]
 }
 ```
 
@@ -147,5 +147,5 @@ Não é interface de código, mas é contrato operacional (FR-008). `docs/bing-w
 1. Entrar no Bing Webmaster Tools com a conta que administra o site.
 2. **Importar do Google Search Console** (rota preferida — GSC já verificado).
 3. Se a importação não estiver disponível: publicar `public/BingSiteAuth.xml` com o token do painel e verificar por arquivo.
-4. Submeter `https://tapepro.roilabs.com.br/sitemap-index.xml`.
+4. Submeter `https://tapeprofitas.com.br/sitemap-index.xml`.
 5. Onde conferir o recebimento das submissões IndexNow no painel e como ler as recusas.

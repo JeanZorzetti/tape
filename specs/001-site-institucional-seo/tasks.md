@@ -134,7 +134,7 @@ description: "Task list — Site Institucional SEO-first (TapePro)"
 - [x] T046 [P] Passe de acessibilidade: foco de teclado visível, `prefers-reduced-motion` desliga a animação da TapeStrip, contraste WCAG AA nos tokens — **Lighthouse a11y 100** nas 3 páginas. Ver "Decisões de contraste" abaixo.
 - [x] T047 [P] Auditar imagens em `dist/` (sem placeholder, sem imagem quebrada, dimensões setadas → CLS ok) — virou regra permanente no `verificar` (arquivo existe em disco, `width`/`height`, teto de 200 KB). Pegou o hero em 251 KB e o logo com aspecto errado (150×50 declarado, 1627×1167 real).
 - [x] T048 Rodar orçamento Lighthouse em home + uma página de produto + um post (falha se abaixo das metas) — **home 93 · produto 95 · post 91**; a11y/best-practices/SEO **100** nas três. CLS ≤ 0,028, TBT 0 ms.
-- [x] T049 [P] Deploy no **Easypanel (VPS)**: app Node via `Dockerfile` + serviço Postgres no mesmo projeto, env `DATABASE_URL`/`SESSION_SECRET`/`ADMIN_EMAIL`/`ADMIN_SENHA`, domínio `tapepro.roilabs.com.br` com TLS. (Cloudflare Pages saiu de cena: Worker não fala TCP com Postgres.) — no ar em https://tapepro.roilabs.com.br
+- [x] T049 [P] Deploy no **Easypanel (VPS)**: app Node via `Dockerfile` + serviço Postgres no mesmo projeto, env `DATABASE_URL`/`SESSION_SECRET`/`ADMIN_EMAIL`/`ADMIN_SENHA`, domínio `tapeprofitas.com.br` com TLS. (Cloudflare Pages saiu de cena: Worker não fala TCP com Postgres.) — no ar em https://tapeprofitas.com.br
 - [x] T050 Executar os cenários de validação do quickstart.md ponta a ponta — validado contra produção. Falta só colar o JSON-LD no Rich Results Test do Google (cenário 1).
 
 ### Decisões de contraste (T046) — não reabrir sem medir

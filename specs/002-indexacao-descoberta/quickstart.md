@@ -78,9 +78,9 @@ Reinicie o container **sem novo build**.
 Confirme também que o arquivo de chave responde em produção:
 
 ```bash
-curl -s https://tapepro.roilabs.com.br/<CHAVE>.txt   # devolve a própria chave
-curl -s https://tapepro.roilabs.com.br/llms.txt | head -5
-curl -sI https://tapepro.roilabs.com.br/rss.xml      # 200, application/xml
+curl -s https://tapeprofitas.com.br/<CHAVE>.txt   # devolve a própria chave
+curl -s https://tapeprofitas.com.br/llms.txt | head -5
+curl -sI https://tapeprofitas.com.br/rss.xml      # 200, application/xml
 ```
 
 Se o log trouxer `403`, a chave da constante e o nome/conteúdo do arquivo divergiram.
@@ -93,7 +93,7 @@ Seguindo `docs/bing-webmaster.md`:
 
 1. Importar o site do Google Search Console.
 2. **Esperado**: propriedade aparece como verificada, sem alteração no repositório.
-3. Submeter `https://tapepro.roilabs.com.br/sitemap-index.xml`.
+3. Submeter `https://tapeprofitas.com.br/sitemap-index.xml`.
 4. **Esperado**: sitemap consta como processado, com o número de URLs descobertas batendo com o `dist`.
 5. Na seção de IndexNow do painel, **esperado**: as URLs submetidas no passo 4 aparecem como recebidas.
 

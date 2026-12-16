@@ -22,7 +22,7 @@ const leadBase = {
   nome: "Cliente Teste",
   empresa: "Carteira Ltda",
   email: "carteira@teste.com.br",
-  telefone: "6294690540",
+  telefone: "6294752604",
   tipo_fita: "gomada",
   quantidade: "200 rolos",
 };

@@ -9,7 +9,6 @@
  * URL do HTML. Gerar no build e não a cada pedido: as páginas são estáticas e
  * só mudam no deploy.
  *
- * Mesmo desenho do site da ROI Labs (roilabs/site/src/scripts/markdown.mjs).
  */
 import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";

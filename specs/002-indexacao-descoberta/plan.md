@@ -25,7 +25,7 @@ Nada disso precisa de banco, credencial ou runtime novo. A única dependência n
 
 **Testing**: `node --test tests/**/*.test.mjs` (já configurado, `npm test`) para a lógica de seleção de URLs; `scripts/verificar-seo.mjs` (`npm run verificar`) estendido para conferir os artefatos gerados no `dist`.
 
-**Target Platform**: container Linux no Easypanel, servindo `https://tapepro.roilabs.com.br`; saída estática com `/admin` e `/api` em SSR.
+**Target Platform**: container Linux no Easypanel, servindo `https://tapeprofitas.com.br`; saída estática com `/admin` e `/api` em SSR.
 
 **Project Type**: site estático Astro com rotas SSR pontuais — projeto único, sem separação front/back.
 

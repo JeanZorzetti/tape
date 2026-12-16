@@ -13,7 +13,7 @@ Valor público que prova controle sobre o domínio.
 | Campo | Regra |
 |-------|-------|
 | valor | 8–128 caracteres, apenas `a-z A-Z 0-9 -`. Usamos 32 hex. |
-| localização | `https://tapepro.roilabs.com.br/<valor>.txt` |
+| localização | `https://tapeprofitas.com.br/<valor>.txt` |
 | conteúdo do arquivo | exatamente o valor, sem espaço, quebra de linha final tolerada |
 
 **Fonte de verdade**: o **nome do arquivo** em `public/`. O conteúdo precisa ser igual ao nome sem a extensão — se divergirem, o buscador responde `403` e a submissão é registrada como falha.

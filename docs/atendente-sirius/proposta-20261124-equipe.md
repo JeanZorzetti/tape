@@ -1,6 +1,6 @@
 # Proposta de 24/11/2026 (o que a equipe já respondeu, e o pós-venda), NÃO aplicada
 
-Origem: `roilabs/docs/auditoria-conversas/diagnostico-2026-11.md`. O atendente da TapePro vive só na Polaris (agente
+O atendente da TapePro vive só na Polaris (agente
 `d7eb2acb`, conta da casa). A instrução atual foi lida em 24/11 e está em `instrucao-polaris-20261124.md` (4.226).
 
 ## O que muda (`instrucao-proposta-20261124-equipe.md`, 4.987/8.000)

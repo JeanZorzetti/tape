@@ -1,7 +1,7 @@
 # Handoff — Site TapePro (fitas adesivas personalizadas)
 
 > Documento de passagem entre sessões. **Leia isto primeiro**, junto com `CLAUDE.md` e `specs/001-site-institucional-seo/`.
-> Última atualização: **2026-07-21**. Status: **no ar em https://tapepro.roilabs.com.br** — todas as fases da spec (T001–T050) fechadas.
+> Última atualização: **2026-07-21**. Status: **no ar em https://tapeprofitas.com.br** — todas as fases da spec (T001–T050) fechadas.
 > Repositório: **https://github.com/JeanZorzetti/tape** (público — nada de segredo commitado).
 
 ## 📌 Frentes
@@ -38,7 +38,7 @@ Spec em `specs/002-indexacao-descoberta/`. Quatro artefatos públicos + um dispa
 **Exige painel — ainda pendente:** verificar o domínio no **Bing Webmaster Tools** e submeter o sitemap. Passos em [`docs/bing-webmaster.md`](docs/bing-webmaster.md), com uma tabela *Registro* para preencher. Rota preferida é **importar do Google Search Console** (já verificado, zero mudança no repo). Sem isso a submissão funciona mas ninguém consegue conferir o resultado.
 
 **⚠️ Duas armadilhas que já morderam:**
-1. **A guarda de ambiente é o `NODE_ENV`, não o host.** O host sai do sitemap e diz `tapepro.roilabs.com.br` mesmo num build local — a spec original mandava usar o host como guarda, e com isso um `npm run build` na máquina de alguém submeteu de verdade (aconteceu). Quem separa local de container é o `NODE_ENV=production` do estágio de runtime do `Dockerfile`. **Não trocar por uma checagem de host.**
+1. **A guarda de ambiente é o `NODE_ENV`, não o host.** O host sai do sitemap e diz `tapeprofitas.com.br` mesmo num build local — a spec original mandava usar o host como guarda, e com isso um `npm run build` na máquina de alguém submeteu de verdade (aconteceu). Quem separa local de container é o `NODE_ENV=production` do estágio de runtime do `Dockerfile`. **Não trocar por uma checagem de host.**
 2. **A chave IndexNow é descoberta pelo conteúdo, não por contagem.** `public/<chave>.txt` é o único lugar onde a chave existe (nada em `src/` — a imagem de runtime não copia `src/`). O contrato dizia "o único `*.txt` na raiz do `dist`", mas `robots.txt` e `llms.txt` também moram lá. A regra real, em `lerChave()` e no `verificar`, é *o `.txt` cujo conteúdo é igual ao próprio nome* — que é a mesma invariante que o buscador confere para responder 200 em vez de 403.
 
 **Teto conhecido (aceito):** o marcador de idempotência é `dist/.indexnow-enviado`, dentro do container. Some quando uma imagem nova é construída (deploy = conteúdo novo = submeter) e sobrevive a restart do mesmo container. **Se o Easypanel recriar o container sem novo build, sai uma submissão a mais** — custo nulo neste volume. Se um dia doer, o marcador passa a guardar o hash do conjunto de URLs em vez de existir/não existir.
@@ -148,7 +148,7 @@ Rodapé oficial da tabela (usar como copy de confiança):
 - Posicionamento: **representante oficial autorizado** — pode usar marca/fotos TapePro e mirar o termo "TapePro".
 - SEO: **nacional temático** (sem páginas por cidade; schema **Organization**, não LocalBusiness).
 - Portfólio: **autorizado** a publicar cases reais (Nature's, Halyee, Lyon, Finaart, Comando, Yanmei, Quemed). **Excluir `imagens/**/sua-marca-aqui.png`** (marca de outro fornecedor — Chimas).
-- WhatsApp: **+55 62 9469-0540** (`src/lib/constants.ts` → `556294690540`).
+- WhatsApp: **+55 62 9475-2604** (`src/lib/constants.ts` → `556294752604`).
 
 ## Paleta e tipografia
 `src/styles/global.css` (bloco `@theme`):
@@ -243,7 +243,7 @@ Sem esse bloco no `astro.config.mjs`, o Astro **descarta o header `Host`**, mont
 5. ~~Phase 7 — polish e deploy~~ ✅ (T044–T050). Site no ar.
 6. **Operação** ← *agora*: Search Console (verificar domínio + submeter sitemap), `EMAIL_CONTATO` real, Rich Results Test, compressão no proxy do Easypanel.
 7. **Qualidade (opcional)**: T016 (UI base Card/Eyebrow/SpecTable/Figure — o padrão está repetido inline entre `/produtos/[slug]`, `/segmentos/[slug]` e `/blog/[slug]`; extrair só se aparecer uma quarta página igual), T021 (pipeline de imagem). **Testes não existem** — T024/T025/T026/T030/T037/T043. **Não há test runner instalado**; ESLint/Prettier (T004) também não. Instalar Playwright uma vez e escrever os de Playwright juntos — `scripts/verificar-seo.mjs` já cobre o estrutural e serve de espec.
-8. **Placeholders restantes**: `EMAIL_CONTATO` (`constants.ts`), favicon e OG definitivos. ✅ Domínio já é **`https://tapepro.roilabs.com.br`** em `constants.ts`, `astro.config.mjs` e `robots.txt`.
+8. **Placeholders restantes**: `EMAIL_CONTATO` (`constants.ts`), favicon e OG definitivos. ✅ Domínio já é **`https://tapeprofitas.com.br`** em `constants.ts`, `astro.config.mjs` e `robots.txt`.
 9. **Multi-pipeline (próxima feature)** — pipeline outbound de **recuperação** a partir de [`docs/leads-bruto.csv`](docs/leads-bruto.csv) (503 empresas), separada do funil inbound; modal do lead com todas as colunas da planilha como campo. Plano completo em [`handoff-multi-pipeline.md`](handoff-multi-pipeline.md) → implementar via Spec Kit.
 
 Progresso com `[x]` em `specs/001-site-institucional-seo/tasks.md`. O projeto tem `.specify/` → **usar fluxo Spec Kit** (`/speckit-implement`), não superpowers, conforme regra global.
@@ -323,5 +323,5 @@ O schema se cria sozinho na primeira consulta. Testando com `curl`, mande `-H "O
 1. Serviço **Postgres** no projeto → copiar a connection string interna.
 2. Serviço **App** apontando para este repositório, build por **Dockerfile** (já está na raiz).
 3. Env vars: `DATABASE_URL`, `SESSION_SECRET` (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`), `ADMIN_EMAIL`, `ADMIN_SENHA`.
-4. Domínio `tapepro.roilabs.com.br` na porta **4321**, TLS ligado. Conferir que o proxy manda `X-Forwarded-Proto`/`X-Forwarded-Host`.
+4. Domínio `tapeprofitas.com.br` na porta **4321**, TLS ligado. Conferir que o proxy manda `X-Forwarded-Proto`/`X-Forwarded-Host`.
 5. Abrir `/admin/login` e entrar com `ADMIN_EMAIL`/`ADMIN_SENHA` — esse primeiro login cria a conta.

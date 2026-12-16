@@ -76,7 +76,7 @@ Projeto único Astro na raiz: `src/`, `public/`, `scripts/`, `tests/`, `docs/`.
 - [X] T014 [P] [US2] Criar `docs/bing-webmaster.md` com os cinco passos de [contracts §6](contracts/artefatos-descoberta.md), deixando explícito que a **importação do Google Search Console** é a rota preferida porque o GSC já está verificado e não exige mudança no repositório
 - [X] T015 [US2] Executar a verificação no painel do Bing pela importação do GSC e registrar em `docs/bing-webmaster.md` a data e o método que funcionou — **bloqueada: exige a conta do usuário no Bing Webmaster Tools**
 - [X] T016 [US2] Se — e somente se — a importação não estiver disponível: criar `public/BingSiteAuth.xml` com o token do painel e verificar por arquivo, anotando o motivo do plano B em `docs/bing-webmaster.md` — **arquivo criado e motivo registrado; o clique em `Verificar` no painel só funciona depois do deploy**
-- [X] T017 [US2] Submeter `https://tapepro.roilabs.com.br/sitemap-index.xml` no painel e registrar em `docs/bing-webmaster.md` o número de URLs descobertas
+- [X] T017 [US2] Submeter `https://tapeprofitas.com.br/sitemap-index.xml` no painel e registrar em `docs/bing-webmaster.md` o número de URLs descobertas
 
 **Checkpoint**: US1 e US2 funcionam independentes — agora o disparo é observável
 
@@ -200,6 +200,6 @@ US2 é a que mais paga quando vem logo depois da US1: sem ela, a submissão func
 
 Dois pontos do plano não sobreviveram ao contato com o código. Ambos foram corrigidos na implementação; **[research.md](research.md) D4/D5 e [contracts §1](contracts/artefatos-descoberta.md) continuam com o texto antigo.**
 
-1. **A guarda de produção (D5, FR-005) não funcionava como especificada.** O plano mandava submeter "se o host derivado das URLs for o domínio de produção" — mas esse host sai do sitemap, que carrega `tapepro.roilabs.com.br` também num build local. A guarda não discriminava nada: um `node scripts/indexnow.mjs` local **submeteu de verdade** (`202 OK`) antes da correção. Quem separa local de container é o `NODE_ENV=production` que só o estágio de runtime do `Dockerfile` define. `deveSubmeter` passou a receber `ambiente` e a checar isso **antes** do host; o teste cobre `undefined`, `""` e `"development"`.
+1. **A guarda de produção (D5, FR-005) não funcionava como especificada.** O plano mandava submeter "se o host derivado das URLs for o domínio de produção" — mas esse host sai do sitemap, que carrega `tapeprofitas.com.br` também num build local. A guarda não discriminava nada: um `node scripts/indexnow.mjs` local **submeteu de verdade** (`202 OK`) antes da correção. Quem separa local de container é o `NODE_ENV=production` que só o estágio de runtime do `Dockerfile` define. `deveSubmeter` passou a receber `ambiente` e a checar isso **antes** do host; o teste cobre `undefined`, `""` e `"development"`.
 
 2. **"Existe exatamente um `*.txt` na raiz de `dist/client`" é falso** (contrato §1, pré-condição 3, e T013). `robots.txt` sempre esteve lá, e a T018 acrescentou `llms.txt` — a checagem reprovaria assim que a US3 entrasse. A regra implementada em `lerChave()` e no `verificar` é *o `.txt` cujo conteúdo é igual ao próprio nome sem extensão*: descobre e valida na mesma operação, é exatamente a invariante que o buscador confere para responder `200` em vez de `403`, e dispensa lista de exceções.
